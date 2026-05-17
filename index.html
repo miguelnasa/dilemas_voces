@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Análisis de Dilemas | Empatía Estructurada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1A1C1E',
+                            accent1: '#4A6274', // Deep Greyish Blue
+                            accent2: '#C59A5B', // Warm Ochre
+                            success: '#8BA88E', // Sage Green
+                            bg: '#F8F9FA',
+                            card: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-bg {
+            background: radial-gradient(circle at top right, #fdfbfb 0%, #ebedee 100%);
+        }
+        .dilemma-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dilemma-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: -1.5px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #E5E7EB;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        .hmw-banner {
+            background: linear-gradient(135deg, #1A1C1E 0%, #2D3436 100%);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-brand-dark font-sans leading-relaxed min-h-screen">
+
+    <!-- Header Section -->
+    <header class="pt-12 pb-8 px-6 max-w-7xl mx-auto text-center animate-fade">
+        <span class="inline-block px-4 py-1.5 mb-4 text-xs font-semibold tracking-widest uppercase bg-brand-accent1 text-white rounded-full">Análisis Socio-Ambiental</span>
+        <h1 class="text-4xl md:text-6xl font-display font-bold mb-6 tracking-tight">Informe de Análisis de Dilemas</h1>
+        <p class="text-brand-accent1 max-w-2xl mx-auto text-lg font-light italic">
+            "Explorando las tensiones entre la supervivencia humana, la ética animal y la gestión institucional frente a la crisis de los hipopótamos en Colombia."
+        </p>
+    </header>
+
+    <!-- Dilemma Selector -->
+    <nav class="sticky top-0 z-50 px-6 py-4 mb-12 glass-morphism shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
+            <button onclick="showDilemma(1)" class="selector-btn active px-6 py-2 rounded-lg font-semibold text-sm transition-all bg-brand-accent1 text-white shadow-md">Dilema 1: Supervivencia</button>
+            <button onclick="showDilemma(2)" class="selector-btn px-6 py-2 rounded-lg font-semibold text-sm transition-all hover:bg-gray-100 border border-gray-200">Dilema 2: Institucionalidad</button>
+            <button onclick="showDilemma(3)" class="selector-btn px-6 py-2 rounded-lg font-semibold text-sm transition-all hover:bg-gray-100 border border-gray-200">Dilema 3: Cultura & Ecología</button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 md:px-8 pb-20">
+        
+        <!-- Dilemma Content Container -->
+        <div id="dilemma-container">
+            <!-- Content will be injected by JS based on selection -->
+        </div>
+
+        <!-- Integrated Testimonials Section -->
+        <section class="mt-24">
+            <h2 class="text-3xl font-display font-bold mb-10 text-center">Voces del Territorio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Testimonials rendered as cards -->
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm italic text-gray-600 relative">
+                    <span class="absolute top-4 right-6 text-4xl text-brand-accent2 opacity-20 font-serif">“</span>
+                    <p class="mb-4">"Describe encuentros peligrosos en canoas... los animales restringen las horas de pesca y destruyen cercas. Priorizamos la vida humana sobre la animal."</p>
+                    <cite class="text-sm font-sans font-semibold text-brand-accent1">— Pescador Residente</cite>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm italic text-gray-600 relative">
+                    <span class="absolute top-4 right-6 text-4xl text-brand-accent2 opacity-20 font-serif">“</span>
+                    <p class="mb-4">"Para turistas y niños, el hipopótamo es emocionante... pero es una falta de información sobre su impacto ecológico real."</p>
+                    <cite class="text-sm font-sans font-semibold text-brand-accent1">— Experto Comunitario</cite>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm italic text-gray-600 relative">
+                    <span class="absolute top-4 right-6 text-4xl text-brand-accent2 opacity-20 font-serif">“</span>
+                    <p class="mb-4">"Ninguna especie viva merece ser matada. Debemos buscar soluciones alternativas como lagos artificiales y castraciones."</p>
+                    <cite class="text-sm font-sans font-semibold text-brand-accent1">— Activista de Bienestar</cite>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const dilemmas = [
+            {
+                id: 1,
+                title: "Seguridad Física vs. Preservación No Letal",
+                description: "Residentes locales experimentan al hipopótamo como una amenaza directa a sus vidas. Por el contrario, defensores de animales abogan por el derecho fundamental a la vida de estos seres sintientes.",
+                actors: [
+                    {
+                        name: "Asentados y Víctimas",
+                        color: "brand-accent1",
+                        past: "Vida tranquila en el río, pesca sin temor.",
+                        present: "Vigilancia constante, miedo por la vida, pérdidas económicas.",
+                        future: "Seguridad garantizada y recuperación de la soberanía fluvial.",
+                        values: {
+                            individual: "Miedo / Trauma",
+                            collective: "Pérdida económica",
+                            systemic: "Gestión invasora",
+                            social: "Ética del sacrificio"
+                        },
+                        perspective: "Los hipopótamos son intrusos agresivos que restringen nuestra pesca y destruyen nuestro sustento. La supervivencia humana debe ser la prioridad absoluta ante una especie invasora."
+                    },
+                    {
+                        name: "Defensores de Bienestar",
+                        color: "brand-accent2",
+                        past: "Hipopótamos traídos sin elección al país.",
+                        present: "Presión para evitar el sacrificio masivo.",
+                        future: "Coexistencia ética o reubicación digna.",
+                        values: {
+                            individual: "Conexión animal",
+                            collective: "Movilización pro-especie",
+                            systemic: "Protocolos bienestar",
+                            social: "Responsabilidad estatal"
+                        },
+                        perspective: "Son seres sintientes que no eligieron estar aquí. El sacrificio es una solución inmoral y anticuada; debemos agotar vías como la esterilización o el traslado."
+                    }
+                ],
+                centralConflict: "La tensión radica en la inmediatez de la amenaza mortal frente a la ética de la preservación. Mientras unos cuentan víctimas y pérdidas, otros defienden la integridad de una vida que consideran sagrada e involuntaria en su desplazamiento.",
+                hmw: "¿Cómo podríamos garantizar la seguridad física y económica inmediata de los habitantes rurales mientras abordamos la demanda social de manejo no letal?"
+            },
+            {
+                id: 2,
+                title: "Inacción Institucional vs. Autonomía Comunitaria",
+                description: "La parálisis estatal genera un vacío de poder que empuja a las comunidades a tomar acciones clandestinas para su propia protección.",
+                actors: [
+                    {
+                        name: "Entidades Gubernamentales",
+                        color: "brand-accent1",
+                        past: "Marcos legales insuficientes para especies invasoras.",
+                        present: "Parálisis burocrática y falta de recursos logísticos.",
+                        future: "Estructura institucional robusta y financiada.",
+                        values: {
+                            individual: "Respeto a la ley",
+                            collective: "Presión gubernamental",
+                            systemic: "Marcos legales",
+                            social: "Coordinación fallida"
+                        },
+                        perspective: "Operamos bajo restricciones legales y presupuestarias extremas. No es falta de voluntad, sino una complejidad logística sin precedentes en la región."
+                    },
+                    {
+                        name: "Líderes Comunitarios",
+                        color: "brand-accent2",
+                        past: "Confianza inicial en la gestión del Estado.",
+                        present: "Abandono sentido y necesidad de autodefensa.",
+                        future: "Autonomía reconocida o protección estatal efectiva.",
+                        values: {
+                            individual: "Frustración / Abandono",
+                            collective: "Costos compartidos",
+                            systemic: "Falta de financiación",
+                            social: "Percepción de gestión"
+                        },
+                        perspective: "El Estado solo ofrece charlas mientras los animales atacan. Si ellos no actúan, nosotros debemos proteger a nuestras familias, aunque sea ilegalmente."
+                    }
+                ],
+                centralConflict: "Existe una brecha crítica entre los tiempos administrativos del Estado y la urgencia vital de la población. La inacción se interpreta como negligencia, legitimando el sacrificio autónomo.",
+                hmw: "¿Cómo podríamos cerrar la brecha entre los plazos de gestión institucional y la necesidad de intervención inmediata de la comunidad?"
+            },
+            {
+                id: 3,
+                title: "Idealización Turística vs. Realidad Ecológica",
+                description: "El carisma del hipopótamo como motor económico choca frontalmente con la degradación sistemática de los ecosistemas fluviales locales.",
+                actors: [
+                    {
+                        name: "Empresarios Turísticos",
+                        color: "brand-accent2",
+                        past: "Descubrimiento del potencial 'safari'.",
+                        present: "Beneficio económico basado en la imagen 'tierna'.",
+                        future: "Turismo sostenible diversificado.",
+                        values: {
+                            individual: "Ingresos turísticos",
+                            collective: "Identidad del 'hipo'",
+                            systemic: "Intereses industriales",
+                            social: "Romantización"
+                        },
+                        perspective: "El hipopótamo es nuestra identidad y lo que atrae a los visitantes. Sin ellos, la economía local de servicios colapsaría."
+                    },
+                    {
+                        name: "Expertos y Residentes",
+                        color: "brand-accent1",
+                        past: "Ríos limpios y biodiversidad nativa próspera.",
+                        present: "Contaminación por heces y desplazamiento de fauna.",
+                        future: "Restauración ecológica y aguas seguras.",
+                        values: {
+                            individual: "Pérdida de agua limpia",
+                            collective: "Degradación fluvial",
+                            systemic: "Mandato de protección",
+                            social: "Riesgo de colapso"
+                        },
+                        perspective: "Lo que el turista ve como 'lindo' es un desastre ambiental. Estamos perdiendo el agua potable y nuestras especies nativas por un símbolo invasor."
+                    }
+                ],
+                centralConflict: "El conflicto enfrenta el beneficio económico inmediato de la 'marca hipopótamo' contra la sostenibilidad a largo plazo del ecosistema que sustenta toda la vida en la región.",
+                hmw: "¿Cómo podríamos reconciliar el valor económico actual de la imagen del hipopótamo con la mitigación de sus impactos negativos ecológicos?"
+            }
+        ];
+
+        function renderMatrix(values) {
+            const categories = [
+                { key: 'individual', label: 'Individual', icon: '👤' },
+                { key: 'collective', label: 'Colectivo', icon: '👥' },
+                { key: 'systemic', label: 'Sistémico', icon: '⚙️' },
+                { key: 'social', label: 'Social', icon: '🌍' }
+            ];
+            
+            return `
+                <div class="grid grid-cols-2 gap-2 mt-6">
+                    ${categories.map(cat => `
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <span class="block text-[10px] uppercase tracking-wider text-gray-400 font-bold mb-1">${cat.icon} ${cat.label}</span>
+                            <span class="text-sm font-medium text-brand-dark">${values[cat.key]}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showDilemma(id) {
+            const dilemma = dilemmas.find(d => d.id === id);
+            const container = document.getElementById('dilemma-container');
+            
+            // Update buttons
+            document.querySelectorAll('.selector-btn').forEach((btn, index) => {
+                if (index + 1 === id) {
+                    btn.classList.add('bg-brand-accent1', 'text-white', 'shadow-md');
+                    btn.classList.remove('hover:bg-gray-100', 'border-gray-200');
+                } else {
+                    btn.classList.remove('bg-brand-accent1', 'text-white', 'shadow-md');
+                    btn.classList.add('hover:bg-gray-100', 'border-gray-200');
+                }
+            });
+
+            container.innerHTML = `
+                <div class="animate-fade">
+                    <div class="mb-12">
+                        <h2 class="text-3xl font-display font-bold mb-4">${dilemma.title}</h2>
+                        <p class="text-xl font-serif text-gray-600 leading-relaxed">${dilemma.description}</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                        ${dilemma.actors.map((actor, idx) => `
+                            <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-8">
+                                        <div class="w-3 h-10 rounded-full ${idx === 0 ? 'bg-brand-accent1' : 'bg-brand-accent2'}"></div>
+                                        <h3 class="text-2xl font-display font-bold">${actor.name}</h3>
+                                    </div>
+
+                                    <div class="space-y-6 mb-10">
+                                        <div class="relative pl-6 timeline-dot">
+                                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Pasado</span>
+                                            <p class="text-gray-600 font-serif italic">${actor.past}</p>
+                                        </div>
+                                        <div class="relative pl-6 timeline-dot">
+                                            <span class="block text-xs font-bold text-brand-accent1 uppercase tracking-widest mb-1">Presente</span>
+                                            <p class="text-brand-dark font-medium">${actor.present}</p>
+                                        </div>
+                                        <div class="relative pl-6">
+                                            <span class="block text-xs font-bold text-brand-accent2 uppercase tracking-widest mb-1">Futuro Deseado</span>
+                                            <p class="text-gray-600 font-serif italic">${actor.future}</p>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4 border-b pb-2">Matriz de Valor e Impacto</h4>
+                                    ${renderMatrix(actor.values)}
+                                </div>
+                                
+                                <div class="mt-10 pt-6 border-t border-dashed border-gray-200">
+                                    <p class="text-sm leading-relaxed text-gray-500 italic">"${actor.perspective}"</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="relative mb-16">
+                        <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center">
+                            <span class="bg-brand-bg px-6 text-sm font-display font-bold uppercase tracking-[0.2em] text-brand-accent1">Dilema Central</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-success/10 rounded-3xl p-10 border border-brand-success/20 mb-16 text-center">
+                        <p class="text-xl md:text-2xl font-serif text-brand-dark max-w-4xl mx-auto leading-relaxed">
+                            ${dilemma.centralConflict}
+                        </p>
+                    </div>
+
+                    <div class="hmw-banner rounded-3xl p-12 text-center text-white shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
+                            </svg>
+                        </div>
+                        <span class="block text-brand-accent2 font-bold uppercase tracking-widest text-sm mb-4">Llamada a la Acción Estratégica</span>
+                        <h3 class="text-3xl md:text-5xl font-display font-light mb-0">
+                            ¿Cómo podríamos <span class="font-bold text-brand-accent2">${dilemma.hmw.replace('¿Cómo podríamos', '').replace('?', '')}</span>?
+                        </h3>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize with first dilemma
+        showDilemma(1);
+    </script>
+</body>
+</html>
